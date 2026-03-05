@@ -1,0 +1,17 @@
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\service\impl\UserServiceImpl.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\config\MyMetaObjectHandler.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\config\WebMvcConfig.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\mapper\UserMapper.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\dto\RegisterDTO.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\common\ResultCode.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\ApiPlatformApplication.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\service\UserService.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\dto\LoginVO.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\interceptor\SessionInterceptor.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\common\Result.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\controller\AuthController.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\exception\BusinessException.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\dto\LoginDTO.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\constants\SessionConstants.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\entity\User.java
+C:\Users\24551\Desktop\毕设项目\api-platform-backend\src\main\java\com\api\platform\exception\GlobalExceptionHandler.java
