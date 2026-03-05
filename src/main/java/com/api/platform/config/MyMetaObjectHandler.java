@@ -6,6 +6,11 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+/**
+ * MyBatis-Plus字段自动填充处理器
+ * 
+ * 自动填充createTime和updateTime字段，无需手动设置
+ */
 @Component
 public class MyMetaObjectHandler implements MetaObjectHandler {
 

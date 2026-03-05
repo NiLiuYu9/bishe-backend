@@ -7,6 +7,9 @@ import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.io.Serializable;
 
+/**
+ * 注册请求DTO
+ */
 @Data
 public class RegisterDTO implements Serializable {
 

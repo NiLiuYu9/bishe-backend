@@ -8,6 +8,11 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+/**
+ * Session拦截器
+ * 
+ * 验证用户是否已登录，未登录返回401状态码
+ */
 @Component
 public class SessionInterceptor implements HandlerInterceptor {
 

@@ -1,5 +1,8 @@
 package com.api.platform.constants;
 
+/**
+ * Session常量
+ */
 public final class SessionConstants {
 
     private SessionConstants() {

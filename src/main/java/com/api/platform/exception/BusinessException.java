@@ -3,6 +3,9 @@ package com.api.platform.exception;
 import com.api.platform.common.ResultCode;
 import lombok.Getter;
 
+/**
+ * 业务异常
+ */
 @Getter
 public class BusinessException extends RuntimeException {
 

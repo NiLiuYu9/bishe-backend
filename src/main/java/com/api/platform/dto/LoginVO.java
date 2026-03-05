@@ -4,6 +4,9 @@ import lombok.Data;
 
 import java.io.Serializable;
 
+/**
+ * 登录响应VO
+ */
 @Data
 public class LoginVO implements Serializable {
 
