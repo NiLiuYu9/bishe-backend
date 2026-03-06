@@ -2,8 +2,9 @@ package com.api.platform.controller;
 
 import com.api.platform.common.Result;
 import com.api.platform.dto.ApiTypeDTO;
+import com.api.platform.dto.FreezeUserDTO;
 import com.api.platform.dto.UserQueryDTO;
-import com.api.platform.dto.UserVO;
+import com.api.platform.vo.UserVO;
 import com.api.platform.entity.ApiType;
 import com.api.platform.service.ApiInfoService;
 import com.api.platform.service.ApiTypeService;
@@ -15,7 +16,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/admin")
@@ -36,19 +36,13 @@ public class ManagerController {
         return Result.success(userPage);
     }
 
-    @GetMapping("/APITypes")
+    @GetMapping("/api-types")
     public Result<List<ApiType>> getApiTypes() {
         List<ApiType> apiTypes = apiTypeService.getAllTypes();
         return Result.success(apiTypes);
     }
 
-//    @GetMapping("/APITypes/count")
-//    public Result<Map<Long, Long>> getApiCountByType() {
-//        Map<Long, Long> countMap = apiInfoService.countByType();
-//        return Result.success(countMap);
-//    }
-
-    @PostMapping("/APITypes/create")
+    @PostMapping("/api-types")
     public Result<ApiType> createApiType(@Validated @RequestBody ApiTypeDTO apiTypeDTO) {
         ApiType apiType = new ApiType();
         BeanUtils.copyProperties(apiTypeDTO, apiType);
@@ -56,8 +50,8 @@ public class ManagerController {
         return Result.success(apiType);
     }
 
-    @PostMapping("/APITypes/update")
-    public Result<Void> updateApiType(@RequestParam Long id, @Validated @RequestBody ApiTypeDTO apiTypeDTO) {
+    @PutMapping("/api-types/{id}")
+    public Result<Void> updateApiType(@PathVariable Long id, @Validated @RequestBody ApiTypeDTO apiTypeDTO) {
         ApiType apiType = new ApiType();
         apiType.setId(id);
         BeanUtils.copyProperties(apiTypeDTO, apiType);
@@ -65,9 +59,21 @@ public class ManagerController {
         return Result.success();
     }
 
-    @PostMapping("/APITypes/delete")
-    public Result<Void> deleteApiType(@RequestParam Long id) {
+    @DeleteMapping("/api-types/{id}")
+    public Result<Void> deleteApiType(@PathVariable Long id) {
         apiTypeService.deleteType(id);
+        return Result.success();
+    }
+
+    @PutMapping("/users/{id}/freeze")
+    public Result<Void> freeze(@PathVariable Long id, @RequestBody FreezeUserDTO freezeUserDTO) {
+        userService.freezeUser(id, freezeUserDTO);
+        return Result.success();
+    }
+
+    @PutMapping("/users/{id}/unfreeze")
+    public Result<Void> unfreeze(@PathVariable Long id) {
+        userService.unfreezeUser(id);
         return Result.success();
     }
 

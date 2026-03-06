@@ -1,21 +1,15 @@
 package com.api.platform.dto;
 
 import lombok.Data;
-
-import java.io.Serializable;
+import lombok.EqualsAndHashCode;
 
 @Data
-public class UserQueryDTO implements Serializable {
+@EqualsAndHashCode(callSuper = true)
+public class UserQueryDTO extends PageQueryDTO {
 
     private static final long serialVersionUID = 1L;
 
-    private Integer pageNum = 1;
-
-    private Integer pageSize = 10;
-
     private String username;
-
-    private String nickname;
 
     private Integer status;
 

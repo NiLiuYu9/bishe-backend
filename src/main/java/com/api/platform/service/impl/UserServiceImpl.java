@@ -4,14 +4,15 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.api.platform.common.ResultCode;
 import com.api.platform.constants.SessionConstants;
+import com.api.platform.dto.FreezeUserDTO;
 import com.api.platform.dto.LoginDTO;
-import com.api.platform.dto.LoginVO;
 import com.api.platform.dto.RegisterDTO;
 import com.api.platform.dto.UpdatePasswordDTO;
 import com.api.platform.dto.UpdateUserDTO;
 import com.api.platform.dto.UserQueryDTO;
-import com.api.platform.dto.UserVO;
 import com.api.platform.entity.User;
+import com.api.platform.vo.LoginVO;
+import com.api.platform.vo.UserVO;
 import com.api.platform.exception.BusinessException;
 import com.api.platform.mapper.UserMapper;
 import com.api.platform.service.UserService;
@@ -40,7 +41,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         User user = new User();
         user.setUsername(registerDTO.getUsername());
         user.setPassword(BCrypt.hashpw(registerDTO.getPassword()));
-        user.setNickname(registerDTO.getNickname() != null ? registerDTO.getNickname() : registerDTO.getUsername());
         user.setEmail(registerDTO.getEmail());
         user.setPhone(registerDTO.getPhone());
         user.setStatus(1);
@@ -56,6 +56,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (!BCrypt.checkpw(loginDTO.getPassword(), user.getPassword())) {
             throw new BusinessException(ResultCode.PASSWORD_ERROR);
         }
+        if (user.getStatus() != null && user.getStatus() == 0) {
+            throw new BusinessException(ResultCode.USER_DISABLED);
+        }
         HttpSession session = request.getSession(true);
         session.setAttribute(SessionConstants.USER_ID, user.getId());
         session.setAttribute(SessionConstants.USERNAME, user.getUsername());
@@ -63,7 +66,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         LoginVO loginVO = new LoginVO();
         loginVO.setId(user.getId());
         loginVO.setUsername(user.getUsername());
-        loginVO.setNickname(user.getNickname());
         loginVO.setAvatar(user.getAvatar());
         return loginVO;
     }
@@ -96,20 +98,17 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (session == null) {
             return null;
         }
-        User user = (User) session.getAttribute(SessionConstants.USER);
-        if (user == null) {
-            Long userId = (Long) session.getAttribute(SessionConstants.USER_ID);
-            if (userId != null) {
-                user = getById(userId);
-            }
+        Long userId = (Long) session.getAttribute(SessionConstants.USER_ID);
+        if (userId == null) {
+            return null;
         }
+        User user = getById(userId);
         if (user == null) {
             return null;
         }
         UserVO userVO = new UserVO();
         userVO.setId(user.getId());
         userVO.setUsername(user.getUsername());
-        userVO.setNickname(user.getNickname());
         userVO.setEmail(user.getEmail());
         userVO.setPhone(user.getPhone());
         userVO.setAvatar(user.getAvatar());
@@ -127,9 +126,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 throw new BusinessException(ResultCode.USER_EXISTS);
             }
             user.setUsername(updateUserDTO.getUsername());
-        }
-        if (updateUserDTO.getNickname() != null) {
-            user.setNickname(updateUserDTO.getNickname());
         }
         if (updateUserDTO.getEmail() != null) {
             user.setEmail(updateUserDTO.getEmail());
@@ -150,7 +146,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         UserVO userVO = new UserVO();
         userVO.setId(user.getId());
         userVO.setUsername(user.getUsername());
-        userVO.setNickname(user.getNickname());
         userVO.setEmail(user.getEmail());
         userVO.setPhone(user.getPhone());
         userVO.setAvatar(user.getAvatar());
@@ -178,7 +173,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         Page<User> page = new Page<>(userQueryDTO.getPageNum(), userQueryDTO.getPageSize());
         LambdaQueryWrapper<User> queryWrapper = new LambdaQueryWrapper<>();
         queryWrapper.like(StrUtil.isNotBlank(userQueryDTO.getUsername()), User::getUsername, userQueryDTO.getUsername())
-                .like(StrUtil.isNotBlank(userQueryDTO.getNickname()), User::getNickname, userQueryDTO.getNickname())
                 .eq(userQueryDTO.getStatus() != null, User::getStatus, userQueryDTO.getStatus())
                 .orderByDesc(User::getCreateTime);
         IPage<User> userPage = page(page, queryWrapper);
@@ -189,6 +183,28 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             return userVO;
         }).collect(java.util.stream.Collectors.toList()));
         return userVOPage;
+    }
+
+    @Override
+    public void freezeUser(Long userId, FreezeUserDTO freezeUserDTO) {
+        User user = getById(userId);
+        if (user == null) {
+            throw new BusinessException(ResultCode.USER_NOT_FOUND);
+        }
+        user.setStatus(0);
+        user.setFreezeReason(freezeUserDTO.getReason());
+        updateById(user);
+    }
+
+    @Override
+    public void unfreezeUser(Long userId) {
+        User user = getById(userId);
+        if (user == null) {
+            throw new BusinessException(ResultCode.USER_NOT_FOUND);
+        }
+        user.setStatus(1);
+        user.setFreezeReason(null);
+        updateById(user);
     }
 
 }

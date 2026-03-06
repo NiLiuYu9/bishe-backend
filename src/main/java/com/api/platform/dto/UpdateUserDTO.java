@@ -16,8 +16,6 @@ public class UpdateUserDTO implements Serializable {
 
     private String username;
 
-    private String nickname;
-
     @Email(message = "邮箱格式不正确")
     private String email;
 

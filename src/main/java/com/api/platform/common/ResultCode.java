@@ -14,7 +14,9 @@ public enum ResultCode {
     PASSWORD_ERROR(1002, "密码错误"),
     USER_EXISTS(1003, "用户名已存在"),
     TOKEN_INVALID(1004, "Token无效"),
-    TOKEN_EXPIRED(1005, "Token已过期");
+    TOKEN_EXPIRED(1005, "Token已过期"),
+    USER_DISABLED(1006, "用户已被禁用"),
+    API_TYPE_EXISTS(2001, "类型名称已存在");
 
     private final Integer code;
     private final String message;

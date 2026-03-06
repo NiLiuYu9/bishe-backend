@@ -21,9 +21,6 @@ public class User implements Serializable {
     @TableField("password")
     private String password;
 
-    @TableField("nickname")
-    private String nickname;
-
     @TableField("email")
     private String email;
 
@@ -35,6 +32,9 @@ public class User implements Serializable {
 
     @TableField("status")
     private Integer status;
+
+    @TableField("freeze_reason")
+    private String freezeReason;
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;

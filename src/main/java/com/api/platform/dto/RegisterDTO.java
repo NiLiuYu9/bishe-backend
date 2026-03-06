@@ -24,8 +24,6 @@ public class RegisterDTO implements Serializable {
     @Size(min = 6, max = 20, message = "密码长度必须在6-20个字符之间")
     private String password;
 
-    private String nickname;
-
     @Pattern(regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", message = "邮箱格式不正确")
     private String email;
 

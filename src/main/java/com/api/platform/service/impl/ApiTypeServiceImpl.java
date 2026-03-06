@@ -1,5 +1,6 @@
 package com.api.platform.service.impl;
 
+import com.api.platform.common.ResultCode;
 import com.api.platform.entity.ApiType;
 import com.api.platform.exception.BusinessException;
 import com.api.platform.mapper.ApiTypeMapper;
@@ -16,7 +17,6 @@ public class ApiTypeServiceImpl extends ServiceImpl<ApiTypeMapper, ApiType> impl
     @Override
     public List<ApiType> getAllTypes() {
         return list(new LambdaQueryWrapper<ApiType>()
-                .eq(ApiType::getDeleted, 0)
                 .orderByAsc(ApiType::getCreateTime));
     }
 
@@ -25,7 +25,7 @@ public class ApiTypeServiceImpl extends ServiceImpl<ApiTypeMapper, ApiType> impl
         ApiType existType = getOne(new LambdaQueryWrapper<ApiType>()
                 .eq(ApiType::getName, apiType.getName()));
         if (existType != null) {
-            throw new BusinessException(400, "类型名称已存在");
+            throw new BusinessException(ResultCode.API_TYPE_EXISTS);
         }
         save(apiType);
     }
@@ -36,7 +36,7 @@ public class ApiTypeServiceImpl extends ServiceImpl<ApiTypeMapper, ApiType> impl
                 .eq(ApiType::getName, apiType.getName())
                 .ne(ApiType::getId, apiType.getId()));
         if (existType != null) {
-            throw new BusinessException(400, "类型名称已存在");
+            throw new BusinessException(ResultCode.API_TYPE_EXISTS);
         }
         updateById(apiType);
     }

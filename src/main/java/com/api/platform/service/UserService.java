@@ -1,13 +1,14 @@
 package com.api.platform.service;
 
+import com.api.platform.dto.FreezeUserDTO;
 import com.api.platform.dto.LoginDTO;
-import com.api.platform.dto.LoginVO;
 import com.api.platform.dto.RegisterDTO;
 import com.api.platform.dto.UpdatePasswordDTO;
 import com.api.platform.dto.UpdateUserDTO;
 import com.api.platform.dto.UserQueryDTO;
-import com.api.platform.dto.UserVO;
 import com.api.platform.entity.User;
+import com.api.platform.vo.LoginVO;
+import com.api.platform.vo.UserVO;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -31,5 +32,9 @@ public interface UserService extends IService<User> {
     void updatePassword(UpdatePasswordDTO updatePasswordDTO, HttpServletRequest request);
 
     IPage<UserVO> pageUserList(UserQueryDTO userQueryDTO);
+
+    void freezeUser(Long userId, FreezeUserDTO freezeUserDTO);
+
+    void unfreezeUser(Long userId);
 
 }

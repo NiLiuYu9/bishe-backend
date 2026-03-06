@@ -1,12 +1,9 @@
-package com.api.platform.dto;
+package com.api.platform.vo;
 
 import lombok.Data;
 
 import java.io.Serializable;
 
-/**
- * 登录响应VO
- */
 @Data
 public class LoginVO implements Serializable {
 
@@ -14,7 +11,6 @@ public class LoginVO implements Serializable {
 
     private Long id;
     private String username;
-    private String nickname;
     private String avatar;
 
 }
