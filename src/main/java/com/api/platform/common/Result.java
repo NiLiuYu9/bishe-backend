@@ -50,4 +50,12 @@ public class Result<T> implements Serializable {
         return new Result<>(code, message, null);
     }
 
+    public static <T> Result<T> unauthorized() {
+        return new Result<>(ResultCode.UNAUTHORIZED.getCode(), ResultCode.UNAUTHORIZED.getMessage(), null);
+    }
+
+    public static <T> Result<T> unauthorized(String message) {
+        return new Result<>(ResultCode.UNAUTHORIZED.getCode(), message, null);
+    }
+
 }

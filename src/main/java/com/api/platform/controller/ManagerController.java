@@ -6,14 +6,21 @@ import com.api.platform.dto.ApiTypeDTO;
 import com.api.platform.dto.ApiTypeQueryDTO;
 import com.api.platform.dto.AuditApiDTO;
 import com.api.platform.dto.FreezeUserDTO;
+import com.api.platform.dto.OrderQueryDTO;
+import com.api.platform.dto.RequirementQueryDTO;
 import com.api.platform.dto.UpdateStatusDTO;
 import com.api.platform.dto.UserQueryDTO;
 import com.api.platform.vo.ApiTypeVO;
 import com.api.platform.vo.ApiVO;
+import com.api.platform.vo.OrderVO;
+import com.api.platform.vo.PageResultVO;
+import com.api.platform.vo.RequirementVO;
 import com.api.platform.vo.UserVO;
 import com.api.platform.entity.ApiType;
 import com.api.platform.service.ApiInfoService;
 import com.api.platform.service.ApiTypeService;
+import com.api.platform.service.OrderInfoService;
+import com.api.platform.service.RequirementService;
 import com.api.platform.service.UserService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.springframework.beans.BeanUtils;
@@ -21,9 +28,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/admin")
@@ -38,19 +43,22 @@ public class ManagerController {
     @Autowired
     private UserService userService;
 
+    @Autowired
+    private OrderInfoService orderInfoService;
+
+    @Autowired
+    private RequirementService requirementService;
+
     @GetMapping("/users")
-    public Result<IPage<UserVO>> getUserList(UserQueryDTO userQueryDTO) {
+    public Result<PageResultVO<UserVO>> getUserList(UserQueryDTO userQueryDTO) {
         IPage<UserVO> userPage = userService.pageUserList(userQueryDTO);
-        return Result.success(userPage);
+        return Result.success(PageResultVO.of(userPage.getRecords(), userPage.getTotal()));
     }
 
     @GetMapping("/api-types")
-    public Result<Map<String, Object>> getApiTypes(ApiTypeQueryDTO queryDTO) {
+    public Result<PageResultVO<ApiTypeVO>> getApiTypes(ApiTypeQueryDTO queryDTO) {
         IPage<ApiTypeVO> apiTypeVOPage = apiTypeService.pageApiTypes(queryDTO);
-        Map<String, Object> result = new HashMap<>();
-        result.put("list", apiTypeVOPage.getRecords());
-        result.put("total", apiTypeVOPage.getTotal());
-        return Result.success(result);
+        return Result.success(PageResultVO.of(apiTypeVOPage.getRecords(), apiTypeVOPage.getTotal()));
     }
 
     @GetMapping("/api-types/all")
@@ -95,17 +103,56 @@ public class ManagerController {
     }
 
     @GetMapping("/apis")
-    public Result<Map<String, Object>> getApis(ApiQueryDTO queryDTO) {
+    public Result<PageResultVO<ApiVO>> getApis(ApiQueryDTO queryDTO) {
         IPage<ApiVO> apiVOPage = apiInfoService.getApis(queryDTO);
-        Map<String, Object> result = new HashMap<>();
-        result.put("list", apiVOPage.getRecords());
-        result.put("total", apiVOPage.getTotal());
-        return Result.success(result);
+        return Result.success(PageResultVO.of(apiVOPage.getRecords(), apiVOPage.getTotal()));
     }
 
     @PostMapping("/updateApiStatus/{id}")
     public Result<Void> updateApiStatus(@PathVariable Long id, @Validated @RequestBody AuditApiDTO auditApiDTO) {
         apiInfoService.auditApi(id, auditApiDTO);
+        return Result.success();
+    }
+
+    @GetMapping("/orders")
+    public Result<PageResultVO<OrderVO>> getOrders(OrderQueryDTO queryDTO) {
+        IPage<OrderVO> orderVOPage = orderInfoService.pageOrderList(queryDTO);
+        return Result.success(PageResultVO.of(orderVOPage.getRecords(), orderVOPage.getTotal()));
+    }
+
+    @GetMapping("/orders/{id}")
+    public Result<OrderVO> getOrderDetail(@PathVariable Long id) {
+        OrderVO orderVO = orderInfoService.getOrderDetail(id);
+        if (orderVO == null) {
+            return Result.failed("订单不存在");
+        }
+        return Result.success(orderVO);
+    }
+
+    @PutMapping("/updateOrderStatus/{id}")
+    public Result<Void> updateOrderStatus(@PathVariable Long id, @RequestParam String status) {
+        orderInfoService.updateOrderStatus(id, status);
+        return Result.success();
+    }
+
+    @GetMapping("/requirements")
+    public Result<PageResultVO<RequirementVO>> getRequirements(RequirementQueryDTO queryDTO) {
+        IPage<RequirementVO> page = requirementService.pageList(queryDTO);
+        return Result.success(PageResultVO.of(page.getRecords(), page.getTotal()));
+    }
+
+    @GetMapping("/requirements/{id}")
+    public Result<RequirementVO> getRequirementDetail(@PathVariable Long id) {
+        RequirementVO vo = requirementService.getDetailById(id);
+        if (vo == null) {
+            return Result.failed("需求不存在");
+        }
+        return Result.success(vo);
+    }
+
+    @PostMapping("/updateRequirementStatus/{id}")
+    public Result<Void> updateRequirementStatus(@PathVariable Long id, @RequestBody UpdateStatusDTO updateStatusDTO) {
+        requirementService.updateStatus(id, updateStatusDTO.getStatus());
         return Result.success();
     }
 

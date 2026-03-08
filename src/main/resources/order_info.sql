@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS `order_info` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+    `order_no` VARCHAR(50) NOT NULL COMMENT '订单号',
+    `api_id` BIGINT NOT NULL COMMENT 'API ID',
+    `api_name` VARCHAR(100) NOT NULL COMMENT 'API名称',
+    `buyer_id` BIGINT NOT NULL COMMENT '买家ID',
+    `buyer_name` VARCHAR(50) NOT NULL COMMENT '买家名称',
+    `invoke_count` INT NOT NULL DEFAULT 0 COMMENT '调用次数 -1表示无限',
+    `price` DECIMAL(10,2) NOT NULL DEFAULT 0.00 COMMENT '订单金额',
+    `status` VARCHAR(20) NOT NULL DEFAULT 'pending' COMMENT '订单状态 pending/paid/completed/refunded/cancelled',
+    `pay_time` DATETIME DEFAULT NULL COMMENT '支付时间',
+    `complete_time` DATETIME DEFAULT NULL COMMENT '完成时间',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    `deleted` TINYINT DEFAULT 0 COMMENT '逻辑删除标识 0-未删除 1-已删除',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_order_no` (`order_no`),
+    KEY `idx_api_id` (`api_id`),
+    KEY `idx_buyer_id` (`buyer_id`),
+    KEY `idx_status` (`status`),
+    KEY `idx_create_time` (`create_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';

@@ -27,6 +27,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                         "/api/detail/**",
                         "/api/api-types",
                         "/admin/api-types/all",
+                        "/invoke/**",
                         "/error",
                         "/swagger-resources/**",
                         "/webjars/**",

@@ -30,6 +30,12 @@ public class User implements Serializable {
     @TableField("avatar")
     private String avatar;
 
+    @TableField("access_key")
+    private String accessKey;
+
+    @TableField("secret_key")
+    private String secretKey;
+
     @TableField("status")
     private Integer status;
 

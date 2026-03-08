@@ -1,6 +1,8 @@
 package com.api.platform.service.impl;
 
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.crypto.SecureUtil;
 import cn.hutool.crypto.digest.BCrypt;
 import com.api.platform.common.ResultCode;
 import com.api.platform.constants.SessionConstants;
@@ -44,6 +46,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setEmail(registerDTO.getEmail());
         user.setPhone(registerDTO.getPhone());
         user.setStatus(1);
+        user.setAccessKey("ak_" + IdUtil.fastSimpleUUID().substring(0, 16));
+        user.setSecretKey("sk_" + SecureUtil.sha256(IdUtil.fastSimpleUUID()).substring(0, 32));
         save(user);
     }
 
