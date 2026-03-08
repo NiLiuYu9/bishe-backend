@@ -9,6 +9,8 @@ public class ApiQueryDTO extends PageQueryDTO {
 
     private static final long serialVersionUID = 1L;
 
+    private Long userId;
+
     private String keyword;
 
     private Long typeId;
@@ -18,5 +20,7 @@ public class ApiQueryDTO extends PageQueryDTO {
     private String sortBy;
 
     private String sortOrder;
+
+    private String authorName;
 
 }

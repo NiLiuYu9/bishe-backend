@@ -4,8 +4,11 @@ import com.api.platform.common.Result;
 import com.api.platform.constants.SessionConstants;
 import com.api.platform.dto.ApiCreateDTO;
 import com.api.platform.dto.ApiQueryDTO;
+import com.api.platform.dto.ApiTypeQueryDTO;
+import com.api.platform.vo.ApiTypeVO;
 import com.api.platform.vo.ApiVO;
 import com.api.platform.service.ApiInfoService;
+import com.api.platform.service.ApiTypeService;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -22,13 +25,36 @@ public class ApiController {
     @Autowired
     private ApiInfoService apiInfoService;
 
-    @GetMapping("/my-apis")
+    @Autowired
+    private ApiTypeService apiTypeService;
+
+    @GetMapping("/list")
+    public Result<Map<String, Object>> getPublicApiList(ApiQueryDTO queryDTO) {
+        queryDTO.setStatus("approved");
+        IPage<ApiVO> apiVOPage = apiInfoService.getApis(queryDTO);
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", apiVOPage.getRecords());
+        result.put("total", apiVOPage.getTotal());
+        return Result.success(result);
+    }
+
+    @GetMapping("/detail/{id}")
+    public Result<ApiVO> getApiDetail(@PathVariable Long id) {
+        ApiVO apiVO = apiInfoService.getApiDetailById(id);
+        if (apiVO == null) {
+            return Result.failed("API不存在");
+        }
+        return Result.success(apiVO);
+    }
+
+    @GetMapping("/getApis")
     public Result<Map<String, Object>> getMyApis(ApiQueryDTO queryDTO, HttpSession session) {
         Long userId = (Long) session.getAttribute(SessionConstants.USER_ID);
         if (userId == null) {
             return Result.failed("请先登录");
         }
-        IPage<ApiVO> apiVOPage = apiInfoService.getMyApis(userId, queryDTO);
+        queryDTO.setUserId(userId);
+        IPage<ApiVO> apiVOPage = apiInfoService.getApis(queryDTO);
         Map<String, Object> result = new HashMap<>();
         result.put("records", apiVOPage.getRecords());
         result.put("total", apiVOPage.getTotal());
@@ -53,6 +79,16 @@ public class ApiController {
         }
         ApiVO apiVO = apiInfoService.updateApi(userId, id, updateDTO);
         return Result.success(apiVO);
+    }
+
+    @GetMapping("/api-types")
+    public Result<Map<String, Object>> getApiTypes(ApiTypeQueryDTO queryDTO) {
+        queryDTO.setStatus("active");
+        IPage<ApiTypeVO> apiTypeVOPage = apiTypeService.pageApiTypes(queryDTO);
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", apiTypeVOPage.getRecords());
+        result.put("total", apiTypeVOPage.getTotal());
+        return Result.success(result);
     }
 
 }

@@ -23,6 +23,10 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .excludePathPatterns(
                         "/auth/login",
                         "/auth/register",
+                        "/api/list",
+                        "/api/detail/**",
+                        "/api/api-types",
+                        "/admin/api-types/all",
                         "/error",
                         "/swagger-resources/**",
                         "/webjars/**",

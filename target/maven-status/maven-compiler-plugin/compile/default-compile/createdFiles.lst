@@ -1,3 +1,4 @@
+com\api\platform\dto\ApiParamDTO.class
 com\api\platform\dto\UserQueryDTO.class
 com\api\platform\exception\BusinessException.class
 com\api\platform\dto\FreezeUserDTO.class
@@ -16,8 +17,10 @@ com\api\platform\vo\ApiVO.class
 com\api\platform\entity\ApiInfo.class
 com\api\platform\vo\LoginVO.class
 com\api\platform\controller\UserController.class
+com\api\platform\vo\ApiTypeVO.class
 com\api\platform\exception\GlobalExceptionHandler.class
 com\api\platform\mapper\ApiInfoMapper.class
+com\api\platform\dto\AuditApiDTO.class
 com\api\platform\common\Result.class
 com\api\platform\dto\ApiCreateDTO.class
 com\api\platform\dto\RegisterDTO.class
@@ -27,6 +30,7 @@ com\api\platform\dto\ApiTypeDTO.class
 com\api\platform\controller\ManagerController.class
 com\api\platform\entity\ApiType.class
 com\api\platform\entity\ApiTestRecord.class
+com\api\platform\dto\UpdateStatusDTO.class
 com\api\platform\dto\ApiQueryDTO.class
 com\api\platform\dto\UpdateUserDTO.class
 com\api\platform\service\UserService.class
@@ -34,5 +38,6 @@ com\api\platform\controller\ApiController.class
 com\api\platform\config\MyMetaObjectHandler.class
 com\api\platform\service\ApiInfoService.class
 com\api\platform\mapper\UserMapper.class
+com\api\platform\dto\ApiTypeQueryDTO.class
 com\api\platform\service\impl\ApiInfoServiceImpl.class
 com\api\platform\service\impl\UserServiceImpl.class
